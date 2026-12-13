@@ -190,9 +190,10 @@ const CERTIFICATES = [
    Drop the files into the awards/ folder, then match the file names below.
    ========================================================= */
 const AWARDS = [
-  { type: 'image', src: 'awards/best-student-project-2nd.jpg', issuer: 'Faculty of Engineering, Ahmadu Bello University, Zaria', name: 'Best Student Project — 2nd Position' },
-  { type: 'image', src: 'awards/coren-registration.jpg', issuer: 'COREN', name: 'P.COREN Registration' },
-  { type: 'image', src: 'awards/nse-gmnse-membership.jpg', issuer: 'Nigerian Society of Engineers', name: 'GMNSE Membership' }
+  { type: 'image', src: 'awards/best-student-project-2nd.jpg', issuer: 'Faculty of Engineering Exhibition Competition, ABU Zaria', name: 'Best Student Project — 2nd Position (Nov 2026)' },
+  // Add more once you have the files in awards/, e.g.:
+  // { type: 'image', src: 'awards/coren-registration.jpg', issuer: 'COREN', name: 'P.COREN Registration' },
+  // { type: 'image', src: 'awards/nse-gmnse-membership.jpg', issuer: 'Nigerian Society of Engineers', name: 'GMNSE Membership' }
 ];
 
 function renderAwards(){
