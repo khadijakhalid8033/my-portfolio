@@ -68,11 +68,7 @@ media/            Your videos go here (About page clip + Gallery videos)
 
 ## Adding photos to the Gallery
 
-Drop the image into `gallery/`, then add a line to the `GALLERY` list in `script.js`.
-Two are waiting for your photos (commented out near the bottom of that list):
-`gallery/tetfund-fair.jpg` (Tetfund Research Fair and Exhibition) and
-`gallery/induction-oath-taking.jpg` (Induction and Oath Taking ceremony).
-Save the photos with those names, remove the `//` in front of each line, and commit.
+Drop the image into `gallery/`, then add a line to the `GALLERY` list in `script.js` with its file name and a caption.
 
 ## The "global competition" story
 

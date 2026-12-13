@@ -228,11 +228,10 @@ const GALLERY = [
   { src: 'gallery/image1.jpeg', caption: 'Receiving an award on stage' },
   { src: 'gallery/image2.jpeg', caption: 'With my plaque' },
   { src: 'gallery/faculty-award.jpg', caption: 'Faculty award' },
+  { src: 'gallery/tetfund-fair.jpg', caption: 'Tetfund Research Fair and Exhibition' },
+  { src: 'gallery/induction-oath-taking.jpg', caption: 'At Induction and Oath Taking ceremony' },
   { src: 'gallery/kk.jpeg', caption: 'Khadija Khalid' },
   { src: 'gallery/me.png', caption: 'Khadija Khalid' }
-  // Coming soon: add the files to gallery/ and uncomment
-  // { src: 'gallery/tetfund-fair.jpg', caption: 'Tetfund Research Fair and Exhibition' },
-  // { src: 'gallery/induction-oath-taking.jpg', caption: 'At Induction and Oath Taking ceremony' },
 ];
 
 /* =========================================================
