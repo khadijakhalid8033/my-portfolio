@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": 1,
-      "title": "Crop Disease Detector",
+      "title": "Crop Disease Model",
       "date": "2025",
       "category": "Computer Vision / AI",
       "description": "A deep learning model that detects diseases in crops from leaf images, giving farmers an early, low-cost diagnosis tool to support food security in agricultural communities.",
@@ -10,18 +10,18 @@
     },
     {
       "id": 2,
-      "title": "APWEN Mentorship Platform",
+      "title": "Malaria Parasite Model",
       "date": "2025",
-      "category": "Full-Stack Web Development",
-      "description": "A Django and React web application that matches mentors with mentees and provides shared resources, in-app chat, and event scheduling for the Association of Professional Women Engineers of Nigeria.",
-      "image_url": "gallery/apwen-platform.jpg"
+      "category": "Medical Imaging / Deep Learning",
+      "description": "A deep learning model that detects malaria parasites in blood smear images and counts Red Blood Cells (RBC) and White Blood Cells (WBC).",
+      "image_url": "gallery/image4.jpeg"
     },
     {
       "id": 3,
-      "title": "Huawei ICT Competition",
+      "title": "Huawei ICT Competition - Grand Prize Winner",
       "date": "2025",
       "category": "Competition / ICT Skills",
-      "description": "Represented Nigeria at the national stage of the Huawei ICT Competition and advanced to the global finals, demonstrating applied knowledge of networking, cloud, and AI against an international field of competitors.",
+      "description": "Advanced from the national stage in Nigeria to the Huawei ICT Competition global finals in Shenzhen, China, 2026, and was recognised as Grand Prize Winner.",
       "image_url": "gallery/image4.jpeg"
     }
   ]

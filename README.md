@@ -66,13 +66,13 @@ media/            Your videos go here (About page clip + Gallery videos)
    short description. This includes the Huawei ICT Competition clip, if
    you have one.
 
-## Awards & credentials (Engr. title, P.COREN, GMNSE)
+## Adding photos to the Gallery
 
-Your award and professional credentials show on the Home page (award badge),
-About page (stat card + bio) and Resume page (Awards & Professional Standing
-section). To attach the actual documents, drop the image/PDF files into
-`awards/` and match the file names in the `AWARDS` array in `script.js`.
-Any missing file simply shows an award icon instead of a broken image.
+Drop the image into `gallery/`, then add a line to the `GALLERY` list in `script.js`.
+Two are waiting for your photos (commented out near the bottom of that list):
+`gallery/tetfund-fair.jpg` (Tetfund Research Fair and Exhibition) and
+`gallery/induction-oath-taking.jpg` (Induction and Oath Taking ceremony).
+Save the photos with those names, remove the `//` in front of each line, and commit.
 
 ## The "global competition" story
 

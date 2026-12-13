@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initAOS();
   initParticles();
   renderCertificates();
-  renderAwards();
   renderGallery();
   renderVideos();
   initLightbox();
@@ -184,37 +183,6 @@ const CERTIFICATES = [
   { type: 'pdf', src: 'certificates/Mindluster_Certificate.pdf', issuer: 'Mindluster', name: 'Certificate of Completion' }
 ];
 
-/* =========================================================
-   Awards & professional credentials — edit AWARDS to attach yours.
-   Same format as CERTIFICATES: type 'image' | 'pdf' | 'url'.
-   Drop the files into the awards/ folder, then match the file names below.
-   ========================================================= */
-const AWARDS = [
-  { type: 'image', src: 'awards/best-student-project-2nd.jpg', issuer: 'Faculty of Engineering Exhibition Competition, ABU Zaria', name: 'Best Student Project — 2nd Position (Nov 2026)' },
-  // Add more once you have the files in awards/, e.g.:
-  // { type: 'image', src: 'awards/coren-registration.jpg', issuer: 'COREN', name: 'P.COREN Registration' },
-  // { type: 'image', src: 'awards/nse-gmnse-membership.jpg', issuer: 'Nigerian Society of Engineers', name: 'GMNSE Membership' }
-];
-
-function renderAwards(){
-  const grid = document.getElementById('award-grid');
-  if (!grid) return;
-  if (!AWARDS.length){ grid.remove(); return; }
-
-  grid.innerHTML = AWARDS.map(a => {
-    const label = a.issuer ? `${a.issuer} — ${a.name}` : a.name;
-    const icon = a.type === 'pdf' ? 'fa-file-pdf' : (a.type === 'url' ? 'fa-arrow-up-right-from-square' : 'fa-award');
-    const thumb = a.type === 'image'
-      ? `<img src="${encodeURI(a.src)}" alt="${label}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'fa-solid fa-award fa-2x'}))">`
-      : `<i class="fa-solid ${icon} fa-2x"></i>`;
-    return `
-      <a class="cert-card" href="${encodeURI(a.src)}" target="_blank" rel="noopener">
-        ${thumb}
-        <span>${label}</span>
-      </a>`;
-  }).join('');
-}
-
 function renderCertificates(){
   const grid = document.getElementById('cert-grid');
   if (!grid) return;
@@ -254,13 +222,17 @@ function renderCertificates(){
    Edit GALLERY to add your own; each item opens full-size in a lightbox.
    ========================================================= */
 const GALLERY = [
-  { src: 'gallery/image4.jpeg', caption: 'Huawei ICT Competition 2025–2026 — Global Final' },
-  { src: 'gallery/image6.jpeg', caption: 'Huawei ICT Competition — Global Final team' },
-  { src: 'gallery/image8.jpeg', caption: 'Huawei ICT Competition — Global Final medal' },
+  { src: 'gallery/image4.jpeg', caption: 'Huawei ICT Competition 2025–2026 - Global Final' },
+  { src: 'gallery/image6.jpeg', caption: 'Huawei ICT Competition - Global Final team' },
+  { src: 'gallery/image8.jpeg', caption: 'Huawei ICT Competition - Global Final medal' },
   { src: 'gallery/image1.jpeg', caption: 'Receiving an award on stage' },
   { src: 'gallery/image2.jpeg', caption: 'With my plaque' },
+  { src: 'gallery/faculty-award.jpg', caption: 'Faculty award' },
   { src: 'gallery/kk.jpeg', caption: 'Khadija Khalid' },
   { src: 'gallery/me.png', caption: 'Khadija Khalid' }
+  // Coming soon: add the files to gallery/ and uncomment
+  // { src: 'gallery/tetfund-fair.jpg', caption: 'Tetfund Research Fair and Exhibition' },
+  // { src: 'gallery/induction-oath-taking.jpg', caption: 'At Induction and Oath Taking ceremony' },
 ];
 
 /* =========================================================
