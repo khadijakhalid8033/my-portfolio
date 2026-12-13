@@ -1,6 +1,8 @@
 # Khadija Khalid — Portfolio
 
-A 5-page portfolio site (Home, About, Resume, Gallery, Contact)
+A 5-page portfolio site (Home, About, Resume, Gallery, Contact) in a
+"Copper & Grain" brown palette — espresso/coffee grounds with a warm
+copper accent, Fraunces for headings and IBM Plex Mono for labels.
 
 ## Files
 
@@ -17,11 +19,87 @@ gallery.css       Gallery-page-only styles
 contact.css       Contact-page-only styles
 script.js         Theme toggle, mobile nav, typing effect, particles,
                    certificates, gallery, and video rendering
-certificates/     certificate images & PDFs go here
-gallery/          competition/event photos go here
-media/            videos go here (About page clip + Gallery videos)
+certificates/     Your certificate images & PDFs go here
+gallery/          Your competition/event photos go here
+media/            Your videos go here (About page clip + Gallery videos)
 ```
 
+## Before you upload this anywhere
+
+1. **Your photo** — add `image.png` to the project root (Home, About, Resume).
+2. **Your work video (About page)** — add `media/me.mp4`, or delete the
+   `<div class="video-wrap">…</div>` block in `about.html` if you don't
+   have one yet.
+3. **Your certificates** — drop images/PDFs into `certificates/`, then
+   open `script.js` and edit the `CERTIFICATES` array:
+
+   ```js
+   const CERTIFICATES = [
+     { type: 'url',   src: 'https://verify-link...', issuer: 'Saylor Academy', name: 'Artificial Intelligence' },
+     { type: 'image', src: 'certificates/your-file.png', issuer: 'IBM', name: 'Deep Learning Essentials' },
+     { type: 'pdf',   src: 'certificates/your-file.pdf', name: 'Certificate name' },
+   ];
+   ```
+   - `type: 'url'` — for certificates you can verify online (opens the link directly).
+   - `type: 'image'` — for a scanned/screenshot certificate.
+   - `type: 'pdf'` — for a certificate saved as a PDF.
+
+   The array already includes entries for everything you've listed so far
+   (Saylor Academy, Simplilearn ×2, IBM, Commonwealth AI Academy ×2, Cisco,
+   plus your earlier 18 certificates) — just rename `src` to match your
+   real file names once the files are in `certificates/`.
+
+4. **Competition & event photos** — drop images into `gallery/`, then edit
+   the `GALLERY` array in `script.js`:
+
+   ```js
+   const GALLERY = [
+     { src: 'gallery/huawei-finals.jpg', caption: 'Huawei ICT Competition — Global Finals' },
+   ];
+   ```
+   The Gallery page grid updates automatically — no HTML editing required.
+   Until a photo file exists, its tile shows a placeholder label so nothing
+   looks broken.
+
+5. **Work videos** — drop `.mp4` files into `media/`, then edit the
+   `WORK_VIDEOS` array in `script.js` with the file name, a title and a
+   short description. This includes the Huawei ICT Competition clip, if
+   you have one.
+
+## Awards & credentials (Engr. title, P.COREN, GMNSE)
+
+Your award and professional credentials show on the Home page (award badge),
+About page (stat card + bio) and Resume page (Awards & Professional Standing
+section). To attach the actual documents, drop the image/PDF files into
+`awards/` and match the file names in the `AWARDS` array in `script.js`.
+Any missing file simply shows an award icon instead of a broken image.
+
+## The "global competition" story
+
+The Huawei ICT Competition is called out in two places so it reads as a
+real highlight rather than one line in a list:
+
+- **Resume → Experience** — a gold-accented timeline entry ("Global
+  Competition") describing advancing from the national stage in Nigeria
+  to the global finals.
+- **Gallery page** — its own intro line, plus space for photos/clips from
+  the competition itself once you add them.
+
+## Running it locally
+
+No build step needed — it's plain HTML/CSS/JS. Open `index.html` in a
+browser, or serve the folder with any static server, e.g.:
+
+```
+npx serve .
+```
+
+## Deploying
+
+Upload the whole folder as-is to any static host (Netlify, Vercel, GitHub
+Pages, Render static site). Keep the folder structure intact so the
+relative paths (`certificates/…`, `gallery/…`, `media/…`, `image.png`)
+keep working.
 
 ## Notes
 

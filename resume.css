@@ -293,3 +293,7 @@
   body{ background: #fff; color: #222; }
   .resume-container{ max-width: 100%; padding: 0; }
 }
+
+/* Awards ------------------------------------------------------------- */
+.honours{ margin: 0 0 18px; }
+.award-grid .cert-card img{ aspect-ratio: 4/3; object-fit: cover; width: 100%; border-radius: 4px; }

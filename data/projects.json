@@ -1,0 +1,28 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "Crop Disease Detector",
+      "date": "2025",
+      "category": "Computer Vision / AI",
+      "description": "A deep learning model that detects diseases in crops from leaf images, giving farmers an early, low-cost diagnosis tool to support food security in agricultural communities.",
+      "image_url": "gallery/crop-disease-detector.jpg"
+    },
+    {
+      "id": 2,
+      "title": "APWEN Mentorship Platform",
+      "date": "2025",
+      "category": "Full-Stack Web Development",
+      "description": "A Django and React web application that matches mentors with mentees and provides shared resources, in-app chat, and event scheduling for the Association of Professional Women Engineers of Nigeria.",
+      "image_url": "gallery/apwen-platform.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Huawei ICT Competition",
+      "date": "2025",
+      "category": "Competition / ICT Skills",
+      "description": "Represented Nigeria at the national stage of the Huawei ICT Competition and advanced to the global finals, demonstrating applied knowledge of networking, cloud, and AI against an international field of competitors.",
+      "image_url": "gallery/huawei-ict-competition.jpg"
+    }
+  ]
+}

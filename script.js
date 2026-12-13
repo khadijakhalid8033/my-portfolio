@@ -1,3 +1,6 @@
+/* =========================================================
+   Khadija Khalid — Portfolio site.js
+   ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
   setYear();
@@ -7,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAOS();
   initParticles();
   renderCertificates();
+  renderAwards();
   renderGallery();
   renderVideos();
   initLightbox();
@@ -139,6 +143,15 @@ function initParticles(){
   });
 }
 
+/* =========================================================
+   Certificates — edit CERTIFICATES to add / remove yours.
+   type: 'image' -> shows a thumbnail (jpg/png/webp) stored in certificates/
+   type: 'pdf'   -> shows a file card that opens the PDF, stored in certificates/
+   type: 'url'   -> shows a file card that opens an external verification link
+   src:  path to the file (image/pdf) or a full https:// link (url)
+   name: label shown under the card
+   issuer: optional, shown above the name
+   ========================================================= */
 const CERTIFICATES = [
   // -- Verified online (open external link) --
   { type: 'url', src: 'https://learn.saylor.org/admin/tool/certificate/index.php?code=6280966666KK', issuer: 'Saylor Academy', name: 'Artificial Intelligence' },
@@ -146,30 +159,60 @@ const CERTIFICATES = [
   { type: 'url', src: 'https://simpli-web.app.link/e/43TjMhHaFTb', issuer: 'Simplilearn', name: 'AI / ML Project' },
 
   // -- Image certificates --
-  { type: 'image', src: 'certificates/Deep Learning Essentials IBM.png', issuer: 'IBM', name: 'Deep Learning Essentials' },
-  { type: 'image', src: 'certificates/ibm.png', issuer: 'IBM', name: 'IBM Certificate' },
-  { type: 'image', src: 'certificates/react_udemy.jpg', issuer: 'Udemy', name: 'React' },
+  { type: 'image', src: 'certificates/deep-learning-essentials-ibm.png', issuer: 'IBM', name: 'Deep Learning Essentials' },
+  { type: 'image', src: 'certificates/ibm-certificate.png', issuer: 'IBM', name: 'IBM Certificate' },
+  { type: 'image', src: 'certificates/cert-public-sectors.jpg', issuer: 'Commonwealth AI Academy', name: 'Public Sectors Leaders Program' },
+  { type: 'image', src: 'certificates/cert-ai-youth.jpg', issuer: 'Commonwealth AI Academy', name: 'AI for Youth' },
+  { type: 'image', src: 'certificates/cert-it-essentials-cisco.jpg', issuer: 'Cisco Networking Academy', name: 'IT Essentials' },
 
   // -- PDF certificates --
-  { type: 'pdf', src: 'certificates/AI ML projects.pdf', name: 'AI/ML Projects' },
-  { type: 'pdf', src: 'certificates/AI_for_Youth-Certificate_of_Completion__AI_for_Youth_4178.pdf', name: 'AI for Youth — Certificate of Completion' },
-  { type: 'pdf', src: 'certificates/AI_Institute_of_Applied_Technology.pdf', name: 'AI Institute of Applied Technology' },
-  { type: 'pdf', src: 'certificates/CertificateOfCompletion_Ethics in the Age of Generative AI.pdf', name: 'Ethics in the Age of Generative AI' },
-  { type: 'pdf', src: 'certificates/Building_with_AI_SaylorAcademy.pdf', name: 'Building with AI — Saylor Academy' },
-  { type: 'pdf', src: 'certificates/CertificateOfCompletion_What Is Generative AI.pdf', name: 'Generative AI' },
-  { type: 'pdf', src: 'certificates/Chatbot_with_GenAI_Udemy.pdf', name: 'Chatbot with GenAI — Udemy' },
-  { type: 'pdf', src: 'certificates/Demystifying_Intel®_Dev_Cloud_and_other_AI-Certificate_of_Completion_4190.pdf', name: 'Demystifying Intel DevCloud & Other AI' },
-  { type: 'pdf', src: 'certificates/GenAI_and_Business_Applications.pdf', name: 'GenAI and Business Applications' },
-  { type: 'pdf', src: 'certificates/Generative AI_Simplilearn.pdf', name: 'Generative AI' },
-  { type: 'pdf', src: 'certificates/Introduction to AI.pdf', name: 'Introduction to AI' },
-  { type: 'pdf', src: 'certificates/Introduction_to_Generative_AI-Certificate_of_Completion_4180.pdf', name: 'Introduction to Generative AI' },
-  { type: 'pdf', src: 'certificates/Introduction_to_Responsible_AI_Skills-Certificate_of_Completion_4187.pdf', name: 'Introduction to Responsible AI' },
-  { type: 'pdf', src: 'certificates/ITEssentialsUpdate20250527-26-4z3ayx.pdf', name: 'IT Essentials Update' },
-  { type: 'pdf', src: 'certificates/DEVCON.pdf', name: 'Certificate of Completion' },
-  { type: 'pdf', src: 'certificates/Digital_Readiness_for_Public_Sector_Leaders-Certificate_of_Completion_8940.pdf', name: 'Certificate of Completion' },
-  { type: 'pdf', src: 'certificates/Mindluster_Certificate.pdf', name: 'Next js' },
-  { type: 'pdf', src: 'certificates/ML and DL.pdf', name: 'ML and Deep Learning Project' }
+  { type: 'pdf', src: 'certificates/ai-ml-projects.pdf', name: 'AI/ML Projects' },
+  { type: 'pdf', src: 'certificates/ai-for-youth.pdf', name: 'AI for Youth — Certificate of Completion' },
+  { type: 'pdf', src: 'certificates/ai-institute-applied-technology.pdf', name: 'AI Institute of Applied Technology' },
+  { type: 'pdf', src: 'certificates/ethics-in-the-age-of-generative-ai.pdf', name: 'Ethics in the Age of Generative AI' },
+  { type: 'pdf', src: 'certificates/building-with-ai-saylor-academy.pdf', name: 'Building with AI — Saylor Academy' },
+  { type: 'pdf', src: 'certificates/what-is-generative-ai.pdf', name: 'What Is Generative AI' },
+  { type: 'pdf', src: 'certificates/chatbot-with-genai-udemy.pdf', name: 'Chatbot with GenAI — Udemy' },
+  { type: 'pdf', src: 'certificates/demystifying-intel-devcloud.pdf', name: 'Demystifying Intel DevCloud & Other AI' },
+  { type: 'pdf', src: 'certificates/genai-and-business-applications.pdf', name: 'GenAI and Business Applications' },
+  { type: 'pdf', src: 'certificates/generative-ai-simplilearn.pdf', name: 'Generative AI — Simplilearn' },
+  { type: 'pdf', src: 'certificates/introduction-to-ai.pdf', name: 'Introduction to AI' },
+  { type: 'pdf', src: 'certificates/introduction-to-generative-ai.pdf', name: 'Introduction to Generative AI' },
+  { type: 'pdf', src: 'certificates/introduction-to-responsible-ai.pdf', name: 'Introduction to Responsible AI' },
+  { type: 'pdf', src: 'certificates/it-essentials-update.pdf', name: 'IT Essentials Update' },
+  { type: 'pdf', src: 'certificates/khadija-khalid-cert-1.pdf', name: 'Certificate of Completion' },
+  { type: 'pdf', src: 'certificates/khadija-khalid-cert-2.pdf', name: 'Certificate of Completion' }
 ];
+
+/* =========================================================
+   Awards & professional credentials — edit AWARDS to attach yours.
+   Same format as CERTIFICATES: type 'image' | 'pdf' | 'url'.
+   Drop the files into the awards/ folder, then match the file names below.
+   ========================================================= */
+const AWARDS = [
+  { type: 'image', src: 'awards/best-student-project-2nd.jpg', issuer: 'Faculty of Engineering, Ahmadu Bello University, Zaria', name: 'Best Student Project — 2nd Position' },
+  { type: 'image', src: 'awards/coren-registration.jpg', issuer: 'COREN', name: 'P.COREN Registration' },
+  { type: 'image', src: 'awards/nse-gmnse-membership.jpg', issuer: 'Nigerian Society of Engineers', name: 'GMNSE Membership' }
+];
+
+function renderAwards(){
+  const grid = document.getElementById('award-grid');
+  if (!grid) return;
+  if (!AWARDS.length){ grid.remove(); return; }
+
+  grid.innerHTML = AWARDS.map(a => {
+    const label = a.issuer ? `${a.issuer} — ${a.name}` : a.name;
+    const icon = a.type === 'pdf' ? 'fa-file-pdf' : (a.type === 'url' ? 'fa-arrow-up-right-from-square' : 'fa-award');
+    const thumb = a.type === 'image'
+      ? `<img src="${a.src}" alt="${label}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'fa-solid fa-award fa-2x'}))">`
+      : `<i class="fa-solid ${icon} fa-2x"></i>`;
+    return `
+      <a class="cert-card" href="${a.src}" target="_blank" rel="noopener">
+        ${thumb}
+        <span>${label}</span>
+      </a>`;
+  }).join('');
+}
 
 function renderCertificates(){
   const grid = document.getElementById('cert-grid');
@@ -205,24 +248,27 @@ function renderCertificates(){
   }).join('');
 }
 
-
-  //  Gallery — competition / event photos.
-   
+/* =========================================================
+   Gallery — competition / event photos.
+   Edit GALLERY to add your own; each item opens full-size in a lightbox.
+   ========================================================= */
 const GALLERY = [
-  { src: 'gallery/image1.jpeg', caption: 'Recognition IIOE' },
-  { src: 'gallery/image6.jpeg', caption: "Team Paravision" },
-  { src: 'gallery/image4.jpeg', caption: 'TeamABU2026 Huawei ICT Competition' },
-  { src: 'gallery/image8.jpeg', caption: 'Award' },
-  { src: 'gallery/image2.jpeg', caption: 'Milestone' }
+  { src: 'gallery/gallery1.jpg', caption: 'Huawei ICT Competition' },
+  { src: 'gallery/gallery2.jpg', caption: "Kids' Bootcamp — CP2 Tech Hub" },
+  { src: 'gallery/gallery3.jpg', caption: 'AI Mentorship Session — ABU Zaria' },
+  { src: 'gallery/gallery4.jpg', caption: 'APWEN Platform Launch' },
+  { src: 'gallery/gallery5.jpg', caption: 'Tech Workshop / Event' },
+  { src: 'gallery/gallery6.jpg', caption: 'Recognition / Milestone' }
 ];
 
-
-  //  Work videos — short clips of me at work.
-
+/* =========================================================
+   Work videos — short clips of Khadija at work.
+   Edit WORK_VIDEOS to add your own (place files in a "media" folder).
+   ========================================================= */
 const WORK_VIDEOS = [
-  { src: 'media/CP2.mp4', title: "Teaching at Kids' Bootcamp", desc: 'A glimpse into a hands-on coding session with young learners in CP2 hub, Department of Computer Engineering ABU Zaria.' },
-  { src: 'media/me.mp4', title: 'AI Mentorship Session', desc: 'Guiding students through an AI/ML project at ABU Zaria.' },
-  { src: 'media/Video.mov', title: 'Huawei ICT Competition', desc: 'Competing on the global stage of the Huawei ICT Competition.' }
+  { src: 'media/video1.mp4', title: "Teaching at Kids' Bootcamp", desc: 'A glimpse into a hands-on coding session with young learners.' },
+  { src: 'media/video2.mp4', title: 'AI Mentorship Session', desc: 'Guiding students through an AI/ML project at ABU Zaria.' },
+  { src: 'media/video3.mp4', title: 'Huawei ICT Competition', desc: 'Competing on the global stage of the Huawei ICT Competition.' }
 ];
 
 function renderGallery(){
